@@ -235,10 +235,15 @@ section+section{border-top:1px solid var(--border)}
 .pub-links{display:flex;gap:10px;flex-wrap:wrap}
 .pub-links a{font-family:var(--font);font-size:.68rem;letter-spacing:.03em;padding:4px 10px;border-radius:5px;border:1px solid var(--border);color:var(--text-sec);transition:border-color .2s,color .2s;text-transform:uppercase}
 .pub-links a:hover{border-color:var(--accent);color:var(--accent)}
-.pub-current{margin-bottom:16px}
+.pub-current{margin-bottom:32px}
+.pub-feature{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:center}
 .pub-feature:hover{transform:none}
-.pub-video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;margin-bottom:16px}
+.pub-thumb{display:block;position:relative;aspect-ratio:16/9;max-width:100%;border-radius:8px;overflow:hidden;background:#000}
+.pub-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pub-body{min-width:0}
+.pub-links .soon{font-family:var(--font);font-size:.68rem;letter-spacing:.03em;padding:4px 10px;border-radius:5px;border:1px dashed var(--border);color:var(--text-sec);text-transform:uppercase;cursor:default}
 .pub-title a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .2s}
+@media(max-width:620px){.pub-feature{grid-template-columns:minmax(0,1fr);gap:14px}}
 .pub-title a:hover{color:var(--accent)}
 
 .project-card{padding:18px 22px;margin-bottom:12px;background:var(--bg-alt);border-radius:10px;border:1px solid var(--border)}
@@ -404,22 +409,22 @@ footer .foot-credit a{color:var(--accent);font-weight:400}
 
     <section id="research">
       <div class="wrap">
-        <span class="section-label">Research</span>
-        <h2 class="section-title">Publications</h2>
+        <h2 class="section-title">Research</h2>
 
         <div class="pub-list pub-current">
           <div class="pub-card pub-feature">
-            <video class="pub-video" src="img/research/counterfactual-teaser.mp4" poster="img/research/counterfactual-teaser.jpg" controls muted playsinline preload="none" aria-label="Teaser video for Counterfactual Study for Reward Models in Robot Manipulation"></video>
-            <div class="pub-title"><a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Counterfactual Study for Reward Models in Robot Manipulation</a></div>
-            <div class="pub-authors"><span class="me">Gokul Kannan Thiruvenkadam</span>, Vishal M. Patel, Homanga Bharadhwaj</div>
-            <div class="pub-links">
-              <a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Website</a>
+            <a class="pub-thumb" href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener" aria-label="Project page: Counterfactual Study for Reward Models in Robot Manipulation">
+              <video src="img/research/counterfactual-teaser.mp4" poster="img/research/counterfactual-teaser.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </a>
+            <div class="pub-body">
+              <div class="pub-title"><a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Counterfactual Study for Reward Models in Robot Manipulation</a></div>
+              <div class="pub-authors"><span class="me">Gokul Kannan Thiruvenkadam</span>, Vishal M. Patel, Homanga Bharadhwaj</div>
+              <div class="pub-links">
+                <a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Website</a>
+                <span class="soon">arXiv &middot; coming soon</span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="pub-template">
-          <div class="pub-template-title">Coming soon</div>
         </div>
 
         <div class="dropdown-header" onclick="toggleDropdown(this)" style="border-top:1px solid var(--border);margin-top:8px">
@@ -816,5 +821,13 @@ function toggleDropdown(h){h.classList.toggle('open');document.getElementById('u
 })();
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
+<script>
+/* current research: teaser plays only while hovered */
+document.querySelectorAll('.pub-thumb').forEach(function(t){
+  var v=t.querySelector('video');
+  t.addEventListener('mouseenter',function(){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});});
+  t.addEventListener('mouseleave',function(){v.pause();});
+});
+</script>
 </body>
 </html>
