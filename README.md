@@ -12,6 +12,7 @@ g0kul6.github.io/
 │   ├── profile1.jpeg       # about photo (hover alt)
 │   ├── profile2.jpeg       # about photo (primary)
 │   ├── favicon.png
+│   ├── research/           # current-research teaser video + poster
 │   └── hobbies/
 │       ├── doodles/        # Chronicle Doodler images
 │       ├── gym/            # Gymuhhh PR videos

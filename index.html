@@ -235,6 +235,11 @@ section+section{border-top:1px solid var(--border)}
 .pub-links{display:flex;gap:10px;flex-wrap:wrap}
 .pub-links a{font-family:var(--font);font-size:.68rem;letter-spacing:.03em;padding:4px 10px;border-radius:5px;border:1px solid var(--border);color:var(--text-sec);transition:border-color .2s,color .2s;text-transform:uppercase}
 .pub-links a:hover{border-color:var(--accent);color:var(--accent)}
+.pub-current{margin-bottom:16px}
+.pub-feature:hover{transform:none}
+.pub-video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;margin-bottom:16px}
+.pub-title a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .2s}
+.pub-title a:hover{color:var(--accent)}
 
 .project-card{padding:18px 22px;margin-bottom:12px;background:var(--bg-alt);border-radius:10px;border:1px solid var(--border)}
 .project-card h4{font-family:var(--font);font-weight:400;font-size:1rem;margin-bottom:4px}
@@ -401,6 +406,17 @@ footer .foot-credit a{color:var(--accent);font-weight:400}
       <div class="wrap">
         <span class="section-label">Research</span>
         <h2 class="section-title">Publications</h2>
+
+        <div class="pub-list pub-current">
+          <div class="pub-card pub-feature">
+            <video class="pub-video" src="img/research/counterfactual-teaser.mp4" poster="img/research/counterfactual-teaser.jpg" controls muted playsinline preload="none" aria-label="Teaser video for Counterfactual Study for Reward Models in Robot Manipulation"></video>
+            <div class="pub-title"><a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Counterfactual Study for Reward Models in Robot Manipulation</a></div>
+            <div class="pub-authors"><span class="me">Gokul Kannan Thiruvenkadam</span>, Vishal M. Patel, Homanga Bharadhwaj</div>
+            <div class="pub-links">
+              <a href="https://g0kul6.github.io/counterfactual-study/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+        </div>
 
         <div class="pub-template">
           <div class="pub-template-title">Coming soon</div>
